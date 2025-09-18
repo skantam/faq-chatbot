@@ -1,0 +1,272 @@
+<!-- FAQ Chatbot Widget (updated with screenshots' FAQs) -->
+<div id="faq-chatbot"></div>
+<script>
+(function() {
+  // FAQs extracted from your screenshots
+  const faqs = [
+    {
+      q: "What are the Pick-Up Charges at UT Austin/Baylor?",
+      a: `
+        <b>UT Austin</b><br>
+        <ul>
+          <li>Standard Delivery: $9 per bag</li>
+          <li>Delivery + Bag Return (UT Austin): $10 per bag</li>
+        </ul>
+        <b>Baylor</b><br>
+        <ul>
+          <li>Standard Delivery: $13 per bag</li>
+          <li>Delivery + Bag Return: $14 per bag</li>
+        </ul>
+      `,
+      keywords: ["pick-up charges","pickup charges","ut austin","baylor","charges","delivery charges"]
+    },
+    {
+      q: "What is the maximum bag size?",
+      a: `Maximum bag size: <b>16&quot; width X 13&quot; height X 9&quot; depth</b>.`,
+      keywords: ["maximum bag size", "bag size","size","dimensions","16\"","16 in"]
+    },
+   {
+    q: "Do you deliver only food packages?",
+    a: `No. We also deliver home care packages as long as they fit into the maximum size bag (<b>16&quot;w X 13&quot;h X 9&quot;d</b>).<br>
+        Please reach out to us privately for items that couldn't be packed, e.g., coat, etc.`,
+    keywords: ["deliver only food","food packages","home care packages","non-food delivery","extra items"]
+  },
+  {
+    q: "Do you charge extra for dropping off food at nearby apartments at UT?",
+    a: `No, there are no extra charges for close-by apartment drop-offs.`,
+    keywords: ["extra charges ut","nearby apartments ut","drop-off charges","ut austin drop-off", "no extra fee"]
+  },
+    {
+      q: "What are the drop-off locations at UT Austin?",
+      a: `
+        <b>Primary:</b> Jester West<br>
+        <b>Nearby Apartments:</b> We are working on optimizing these drop-offs, as parking is a major concern.
+      `,
+      keywords: ["drop-off locations ut austin","ut austin drop-off","jester west","drop off ut"]
+    },
+    {
+      q: "What are the drop-off locations at Baylor University?",
+      a: `Mark and Paula Hurd Welcome Center.`,
+      keywords: ["drop-off locations baylor","baylor drop-off","mark and paula hurd","baylor"]
+    },
+    {
+      q: "Where are the pick-up locations and times in Dallas?",
+      a: `
+        <ul>
+          <li><b>Frisco</b>: Heritage High School, 14040 Eldorado Pkwy — 12:00 – 12:30 pm</li>
+          <li><b>Plano</b>: Walmart, 8040 Independence Pkwy — 12:45 – 1:00 pm</li>
+          <li><b>Irving</b>: Kohl's, 1035 Market Pl Blvd — 1:40 – 2:00 pm</li>
+        </ul>
+      `,
+      keywords: ["pick-up locations dallas","pickup locations dallas","frisco","plano","irving","pickup times dallas"]
+    },
+    {
+      q: "How do we pay for the service?",
+      a: `
+        Cash is preferred.<br>
+        <b>Zelle:</b> 214-228-2032
+      `,
+      keywords: ["how do we pay","payment","zelle","cash","214-228-2032"]
+    },
+    {
+      q: "How do you communicate the pick-ups and drop-offs on Sundays?",
+      a: `
+        By Saturday evening we will create a temporary WhatsApp group for that week's delivery orders.<br><br>
+        This group will be used exclusively for:
+        <ul>
+          <li>The apartments drop-off order</li>
+          <li>Real-time updates on pick-up and drop-off ETAs</li>
+          <li>Live tracking</li>
+        </ul>
+        Parents listed in the order form will be automatically added to the group. We recommend adding your spouse and/or student so they can receive live updates as well.<br><br>
+        <i>Please note:</i> This group will be temporary and will be closed once all deliveries for the week are complete.
+      `,
+      keywords: ["whatsapp","communicate pick-ups","communicate pickups","sundays","temporary whatsapp","pickup updates"]
+    },
+    {
+      q: "When will you reach Austin?",
+      a: `
+        We will provide an ETA when we start from the last pick-up location. If there are any delays, it will be communicated to the temporary weekly WhatsApp group.
+      `,
+      keywords: ["when will you reach austin","eta austin","reach austin","arrive austin"]
+    },
+    {
+      q: "Do you follow any order of bags drop off?",
+      a: `
+        Yes — the first drop-off point will be <b>Jester West</b>.<br>
+        After that, remaining drop-offs follow an optimized route based on apartment locations to ensure efficiency.<br>
+        The drop-off order list will be communicated to parents in the temporary WhatsApp group by Sunday morning.
+      `,
+      keywords: ["order of bags","drop off order","bag order","jester west","drop-off order"]
+    },
+    {
+      q: "When will we receive the return bags?",
+      a: `You will receive the return bags during your <b>next scheduled delivery</b>.`,
+      keywords: ["return bags","receive return bags","bag return","when receive return"]
+    },
+    {
+      q: "Do we need to add a name tag to the bag?",
+      a: `
+        Yes — please label each bag with:<br>
+        <ul>
+          <li>Student's Name</li>
+          <li>Student's Phone Number</li>
+          <li>Drop-Off Location</li>
+        </ul>
+      `,
+      keywords: ["name tag","label bag","label each bag","student's name","student phone"]
+    }
+  ];
+
+    // Create button
+  const button = document.createElement("button");
+  button.innerText = "💬 How can we help you today?";
+  Object.assign(button.style, {
+    position: "fixed",
+    bottom: "20px",
+    right: "20px",
+    background: "#4285F4",
+    color: "#fff",
+    border: "none",
+    padding: "12px 16px",
+    borderRadius: "24px",
+    cursor: "pointer",
+    zIndex: 9999,
+    boxShadow: "0 4px 12px rgba(0,0,0,0.25)"
+  });
+  document.body.appendChild(button);
+
+  // Create chat box
+  const chatBox = document.createElement("div");
+  Object.assign(chatBox.style, {
+    position: "fixed",
+    bottom: "70px",
+    right: "20px",
+    width: "360px",
+    maxWidth: "92vw",
+    height: "460px",
+    background: "#fff",
+    border: "1px solid #ccc",
+    borderRadius: "12px",
+    boxShadow: "0 6px 18px rgba(0,0,0,0.18)",
+    display: "none",
+    flexDirection: "column",
+    overflow: "hidden",
+    zIndex: 9999
+  });
+  document.body.appendChild(chatBox);
+
+  // Chat header
+  const header = document.createElement("div");
+  header.innerHTML = `<strong style="font-size:14px">Hi! How can we help you today?</strong>`;
+  Object.assign(header.style, {
+    padding: "10px 12px",
+    borderBottom: "1px solid #eee",
+    background: "#fafafa"
+  });
+  chatBox.appendChild(header);
+
+  // Messages area
+  const messages = document.createElement("div");
+  Object.assign(messages.style, {
+    flex: "1",
+    padding: "12px",
+    overflowY: "auto",
+    fontSize: "14px",
+    lineHeight: "1.4"
+  });
+  chatBox.appendChild(messages);
+
+  // Input area
+  const inputWrap = document.createElement("div");
+  Object.assign(inputWrap.style, {display:"flex", borderTop:"1px solid #eee", padding:"8px"});
+  const input = document.createElement("input");
+  input.placeholder = "Type your question...";
+  Object.assign(input.style, {flex:"1", border:"1px solid #ddd", padding:"8px 10px", borderRadius:"8px", outline:"none"});
+  const sendBtn = document.createElement("button");
+  sendBtn.innerText = "Send";
+  Object.assign(sendBtn.style, {marginLeft:"8px", padding:"8px 12px", borderRadius:"8px", background:"#4285F4", color:"#fff", border:"none", cursor:"pointer"});
+  inputWrap.appendChild(input); inputWrap.appendChild(sendBtn);
+  chatBox.appendChild(inputWrap);
+
+  // Append message
+  function appendMsg(html, who="bot"){
+    const wrapper=document.createElement("div");
+    wrapper.style.margin="8px 0";
+    wrapper.innerHTML=`<div style="text-align:${who==="user"?"right":"left"}">
+      <span style="display:inline-block;padding:8px 10px;border-radius:12px;max-width:85%;
+      ${who==="user"?"background:#4285F4;color:#fff":"background:#f1f1f1;color:#000"}">${html}</span></div>`;
+    messages.appendChild(wrapper);
+    messages.scrollTop=messages.scrollHeight;
+  }
+
+  // Show answer
+  function showAnswer(item){ appendMsg(item.q,"user"); setTimeout(()=>appendMsg(item.a,"bot"),300); }
+
+  // Show suggested prompts
+  function showSuggestions() {
+    const suggestionDiv = document.createElement("div");
+    suggestionDiv.style.margin = "8px 0";
+    suggestionDiv.innerHTML = `<strong>Suggested questions:</strong>`;
+    const wrap = document.createElement("div");
+    wrap.style.display = "flex";
+    wrap.style.flexWrap = "wrap";
+    wrap.style.gap = "6px";
+    faqs.slice(0,6).forEach(item=>{
+      const btn = document.createElement("button");
+      btn.innerText = item.q;
+      Object.assign(btn.style, {
+        padding: "6px 8px",
+        fontSize: "12px",
+        borderRadius: "8px",
+        border: "1px solid #ddd",
+        background: "#fff",
+        cursor: "pointer"
+      });
+      btn.onclick = ()=>showAnswer(item);
+      wrap.appendChild(btn);
+    });
+    suggestionDiv.appendChild(wrap);
+    messages.appendChild(suggestionDiv);
+  }
+
+  // Find best FAQ
+  function findBestFAQ(query){
+    const q=query.toLowerCase().replace(/[^\w\s]/g," ");
+    let best=null, bestScore=0;
+    faqs.forEach(item=>{
+      let score=0;
+      item.keywords.forEach(k=>{ if(q.includes(k.toLowerCase())) score+=2; });
+      item.q.toLowerCase().split(/\s+/).forEach(w=>{ if(w.length>3 && q.includes(w)) score+=0.5; });
+      if(score>bestScore){ bestScore=score; best=item; }
+    });
+    return (bestScore>=1)?best:null;
+  }
+
+  // Send handler
+  function handleSend(){
+    const qtext=input.value.trim(); if(!qtext) return;
+    appendMsg(qtext,"user"); input.value="";
+    const found=findBestFAQ(qtext);
+    if(found) setTimeout(()=>appendMsg(found.a,"bot"),350);
+    else setTimeout(()=>{
+      appendMsg("Sorry, I don't have an exact match. Try one of these questions:", "bot");
+      showSuggestions();
+    },350);
+  }
+  sendBtn.onclick=handleSend;
+  input.addEventListener("keydown",e=>{if(e.key==="Enter") handleSend();});
+
+  // Toggle chat box
+  button.onclick=()=>{ 
+    chatBox.style.display = chatBox.style.display==="none"?"flex":"none"; 
+    if(chatBox.style.display!=="none") {
+      input.focus();
+      messages.innerHTML = ""; // clear previous messages
+      appendMsg("Hi! How can we help you today?");
+      showSuggestions();
+    }
+  };
+
+})();
+</script>
